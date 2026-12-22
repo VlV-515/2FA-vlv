@@ -38,3 +38,17 @@ pub fn capture() -> Option<Vec<String>> {
     Command::new("/usr/sbin/screencapture").args(["-i", "-x"]).arg(&path).status().ok()?;
     path.exists().then(|| read(&path))
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn reads_the_code_of_an_image() {
+        let folder = Path::new(env!("CARGO_MANIFEST_DIR"));
+        let link = "otpauth://totp/Example:ana?secret=JBSWY3DPEHPK3PXP&issuer=Example";
+        assert_eq!(read(&folder.join("tests/qr.png")), [link]);
+        assert!(read(&folder.join("icons/tray.png")).is_empty());
+        assert!(read(&folder.join("missing.png")).is_empty());
+    }
+}

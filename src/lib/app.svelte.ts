@@ -34,6 +34,7 @@ export const explain = (failure: Failure): string => [t(failure.key as TextKey),
 
 async function call<T>(command: string, args?: Record<string, unknown>): Promise<T> {
   if (isTauri()) return invoke<T>(command, args);
+  if (!import.meta.env.DEV) throw new Error('The app is not running');
   return (await import('./demo')).demo.invoke(command, args) as Promise<T>;
 }
 
@@ -154,7 +155,7 @@ export async function start() {
       listen('copied', () => showToast(t('copied')), here),
       listen<Failure>('failure', (event) => (app.notice = { title: '2FA-vlv', message: explain(event.payload) }), here),
     ]);
-  } else {
+  } else if (import.meta.env.DEV) {
     (await import('./demo')).demo.listen((state) => void receive(state));
   }
   // The timer sleeps with the Mac; the codes may be old when the window is seen again.
