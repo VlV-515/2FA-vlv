@@ -9,9 +9,9 @@
 A small authenticator for the Mac.<br>
 Free, open source, and offline.
 
-[**Download v2.0.0**](https://github.com/VlV-515/2FA-vlv/releases/tag/v2.0.0) · [Install](#install) · [Usage](docs/usage.md) · [What's new](.github/release-notes/v2.0.0.md) · [Español](docs/README.es.md)
+[**Download v2.0.1**](https://github.com/VlV-515/2FA-vlv/releases/tag/v2.0.1) · [Install](#install) · [Usage](docs/usage.md) · [What's new](.github/release-notes/v2.0.1.md) · [Español](docs/README.es.md)
 
-<img alt="Version 2.0.0" src="https://img.shields.io/badge/version-2.0.0-E6B450?style=flat-square&labelColor=0B0E14">
+<img alt="Version 2.0.1" src="https://img.shields.io/badge/version-2.0.1-E6B450?style=flat-square&labelColor=0B0E14">
 <img alt="macOS 13 or newer" src="https://img.shields.io/badge/macOS-13%2B-73B8FF?style=flat-square&logo=apple&logoColor=white&labelColor=0B0E14">
 <img alt="Built with Rust and Tauri 2" src="https://img.shields.io/badge/Rust-Tauri%202-F26D78?style=flat-square&logo=rust&logoColor=white&labelColor=0B0E14">
 <img alt="MIT license" src="https://img.shields.io/badge/license-MIT-7FD962?style=flat-square&labelColor=0B0E14">
@@ -40,11 +40,11 @@ Free, open source, and offline.
 
 ## Install
 
-1. Download `2FA-vlv-2.0.0-macos-arm64-unsigned.zip` and its `.sha256` file from the [2.0.0 release](https://github.com/VlV-515/2FA-vlv/releases/tag/v2.0.0). [SourceForge](https://sourceforge.net/projects/vlv-2fa/) is the mirror.
+1. Download `2FA-vlv-2.0.1-macos-arm64-unsigned.zip` and its `.sha256` file from the [2.0.1 release](https://github.com/VlV-515/2FA-vlv/releases/tag/v2.0.1). [SourceForge](https://sourceforge.net/projects/vlv-2fa/) is the mirror.
 2. Optional but recommended: check the download from the folder that contains both files.
 
    ```bash
-   shasum -a 256 -c 2FA-vlv-2.0.0-macos-arm64-unsigned.zip.sha256
+   shasum -a 256 -c 2FA-vlv-2.0.1-macos-arm64-unsigned.zip.sha256
    ```
 
 3. Unzip it and move `2FA-vlv.app` to `/Applications`.
@@ -52,7 +52,7 @@ Free, open source, and offline.
 
 It needs macOS 13 or newer and a Mac with Apple silicon. On an Intel Mac, [build it from source](docs/installation.md#build-from-source). If you come from version 1.0.0, your accounts and settings stay.
 
-> **Signing status:** v2.0.0 is ad-hoc signed. It has no Apple Developer ID and is not notarized, so Gatekeeper may warn on the first launch.
+> **Signing status:** v2.0.1 is ad-hoc signed. It has no Apple Developer ID and is not notarized, so Gatekeeper may warn on the first launch.
 
 > **Keep your recovery codes.** There is no cloud and no export yet: if you lose the Mac, you lose the codes.
 

@@ -3,7 +3,7 @@
 SourceForge is a secondary mirror for 2FA-vlv release files. GitHub Releases remain the primary source.
 
 - Public project: <https://sourceforge.net/projects/vlv-2fa/>
-- Release folder after upload: <https://sourceforge.net/projects/vlv-2fa/files/v2.0.0/>
+- Release folder after upload: <https://sourceforge.net/projects/vlv-2fa/files/v2.0.1/>
 - Username: `vlv`
 
 The name of the project there is `vlv-2fa`, not the one of the repository.
@@ -17,16 +17,16 @@ The name of the project there is `vlv-2fa`, not the one of the repository.
 Creates (the `dist/` folder is gitignored):
 
 ```text
-dist/sourceforge/v2.0.0/2FA-vlv-2.0.0-macos-arm64-unsigned.zip
-dist/sourceforge/v2.0.0/2FA-vlv-2.0.0-macos-arm64-unsigned.zip.sha256
-dist/sourceforge/v2.0.0/README-v2.0.0.md
+dist/sourceforge/v2.0.1/2FA-vlv-2.0.1-macos-arm64-unsigned.zip
+dist/sourceforge/v2.0.1/2FA-vlv-2.0.1-macos-arm64-unsigned.zip.sha256
+dist/sourceforge/v2.0.1/README-v2.0.1.md
 ```
 
-`README-v2.0.0.md` appears as release notes in the SourceForge file browser.
+`README-v2.0.1.md` appears as release notes in the SourceForge file browser.
 
 ## Upload with the web UI
 
-1. Open the project, go to Files, add folder `v2.0.0`.
+1. Open the project, go to Files, add folder `v2.0.1`.
 2. Upload the three files above.
 3. Mark the ZIP as the default macOS download if asked.
 
@@ -36,10 +36,10 @@ dist/sourceforge/v2.0.0/README-v2.0.0.md
 ./scripts/publish-sourceforge.sh
 ```
 
-Uploads to `/home/frs/project/vlv-2fa/v2.0.0/`. Direct download:
+Uploads to `/home/frs/project/vlv-2fa/v2.0.1/`. Direct download:
 
 ```text
-https://sourceforge.net/projects/vlv-2fa/files/v2.0.0/2FA-vlv-2.0.0-macos-arm64-unsigned.zip/download
+https://sourceforge.net/projects/vlv-2fa/files/v2.0.1/2FA-vlv-2.0.1-macos-arm64-unsigned.zip/download
 ```
 
 ## SSH key setup

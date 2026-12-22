@@ -26,7 +26,7 @@ All commands: `docs/commands.md`.
 ## Git
 
 - Small commits, one concern each: `feat:`, `fix:`, `docs:`, `chore:`, `build:`.
-- Do not push, tag or publish unless asked. Version tags are `vX.Y.Z`. Current: `v2.0.0`.
+- Do not push, tag or publish unless asked. Version tags are `vX.Y.Z`. Current: `v2.0.1`.
 - NEVER commit `data-example.json` (a real LastPass backup, gitignored). Never print its secrets.
 
 ## Constraints
