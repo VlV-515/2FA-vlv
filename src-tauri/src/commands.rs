@@ -320,9 +320,18 @@ pub async fn capture_screen(app: AppHandle) -> Result<Option<Draft>, Failure> {
 
 // Folders
 
+/// The vault writes identifiers in capitals, as the Swift version. Here they all look the same, so
+/// the form can match the folder of an account.
+#[derive(Serialize)]
+pub struct FolderView {
+    id: Uuid,
+    name: String,
+}
+
 #[tauri::command]
-pub fn folders(app: AppHandle) -> Vec<Folder> {
-    app.state::<Model>().read(|list| list.folders.clone()).unwrap_or_default()
+pub fn folders(app: AppHandle) -> Vec<FolderView> {
+    let view = |folder: &Folder| FolderView { id: folder.id, name: folder.name.clone() };
+    app.state::<Model>().read(|list| list.folders.iter().map(view).collect()).unwrap_or_default()
 }
 
 #[tauri::command]
