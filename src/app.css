@@ -1,0 +1,105 @@
+/* Ayu tokens, the same as Nexus vlv. Components read only these. */
+:root {
+  color-scheme: dark;
+  --bg: #0b0e14;
+  --panel: #0f131a;
+  --raised: #171c26;
+  --line: #252c38;
+  --ink: #c8c6bf;
+  --muted: #8d95a1;
+  --accent: #e6b450;
+  --accent-ink: #e6b450;
+  --on-accent: #1a1200;
+  --added: #7fd962;
+  --danger: #f26d78;
+  --on-danger: #200308;
+  --scrim: #000000a8;
+  --shadow: 0 12px 40px #00000080;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #fcfcfc;
+  --panel: #f3f4f5;
+  --raised: #e6e9ec;
+  --line: #d5d9dd;
+  --ink: #3f454b;
+  --muted: #626a72;
+  --accent: #f2ae49;
+  --accent-ink: #8a5a00;
+  --on-accent: #2b1b00;
+  --added: #3b7518;
+  --danger: #bd3247;
+  --on-danger: #ffffff;
+  --scrim: #20242966;
+  --shadow: 0 12px 40px #00000030;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html, body, #app { height: 100%; margin: 0; overflow: hidden; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 13px / 1.45 -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+}
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+button, input, select { font: inherit; color: inherit; }
+button { border: 0; background: none; padding: 0; }
+button:disabled, input:disabled, select:disabled { opacity: 0.45; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+svg.lucide { flex: none; }
+
+.muted { color: var(--muted); }
+.hint { color: var(--muted); font-size: 12px; margin-top: 2px; }
+.error { color: var(--danger); font-size: 12px; }
+.cut { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.selectable { -webkit-user-select: text; user-select: text; cursor: text; }
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--raised);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.button:hover:not(:disabled) { border-color: var(--muted); }
+.button:active:not(:disabled) { filter: brightness(0.92); }
+.button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+.button.danger { background: var(--danger); border-color: var(--danger); color: var(--on-danger); font-weight: 600; }
+.icon-button { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 28px; height: 28px; border-radius: 8px; color: var(--muted); }
+.icon-button:hover:not(:disabled) { background: var(--raised); color: var(--ink); }
+.field {
+  width: 100%;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  -webkit-user-select: text;
+  user-select: text;
+}
+.field::placeholder { color: var(--muted); opacity: 0.8; }
+.field:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+select.field { appearance: none; padding-right: 26px; background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='14' fill='none' stroke='%237f8792' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 5l3-3 3 3M2 9l3 3 3-3'/%3E%3C/svg%3E") no-repeat right 9px center; }
+.mono { font-family: ui-monospace, 'SF Mono', Menlo, monospace; }
+
+/* A titled group of rows. */
+.group { margin-top: 22px; }
+.group > h2 { font-size: 12px; font-weight: 600; color: var(--muted); margin: 0 0 8px 2px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.line { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 46px; padding: 9px 14px; }
+.line + .line { border-top: 1px solid var(--line); }
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; border: 2px solid transparent; background-clip: padding-box; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .button, .icon-button { transition: background-color 0.12s, border-color 0.12s, color 0.12s; }
+}
