@@ -1,0 +1,20 @@
+[workspace]
+resolver = "2"
+members = ["crates/core"]
+
+[workspace.package]
+version = "2.0.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
+
+# The OTP tests hash a lot; unoptimized SHA is slow.
+[profile.dev.package."*"]
+opt-level = 2
