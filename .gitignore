@@ -10,3 +10,7 @@ dist/
 
 # Personal backup used as import fixture. NEVER commit.
 data-example.json
+target/
+node_modules/
+/build/
+src-tauri/gen/
