@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36">
+  <!-- Template image: macOS uses only the alpha channel. -->
+  <path d="M10.500 9A6.500 6.500 0 1 1 4 15.500" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round"/>
+  <path d="M17 15.500H32M21.500 16V25M31.500 16V25M26.500 16V22" fill="none" stroke="#000" stroke-width="3.400" stroke-linecap="round"/>
+</svg>

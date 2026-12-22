@@ -1,0 +1,28 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "2FA-vlv",
+  "mainBinaryName": "2FA-vlv",
+  "version": "../package.json",
+  "identifier": "dev.vlv.2fa-vlv",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://127.0.0.1:1431",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../build"
+  },
+  "app": {
+    "windows": [],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost",
+      "dangerousDisableAssetCspModification": ["style-src"]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["app"],
+    "category": "Utility",
+    "copyright": "Copyright © 2026 VlV. Released under the MIT License.",
+    "icon": ["../Support/AppIcon.icns", "../Support/AppIcon.png"],
+    "macOS": { "minimumSystemVersion": "13.0" }
+  }
+}

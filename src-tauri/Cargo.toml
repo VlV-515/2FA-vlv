@@ -1,0 +1,31 @@
+[package]
+name = "twofa-app"
+description = "Two-factor codes on macOS"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "twofa_app"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+twofa-core = { path = "../crates/core" }
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+security-framework = "3"
+tempfile = "3"
+block2 = "0.6"
+objc2 = "0.6"
+objc2-app-kit = "0.3"
+objc2-core-image = "0.3"
+objc2-foundation = "0.3"
+objc2-local-authentication = "0.3"
+objc2-quartz-core = "0.3"
+objc2-service-management = "0.3"
