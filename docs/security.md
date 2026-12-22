@@ -16,6 +16,7 @@ If Keychain writes fail, the app saves secrets in the vault file instead (so not
 - No network access. No analytics. No accounts.
 - Copied codes use the concealed pasteboard type, so well-behaved clipboard managers skip them, and are cleared after a delay.
 - Optional lock uses `LocalAuthentication` (Touch ID, Watch, or login password).
+- If the vault or the Keychain cannot be read, the app says so and writes nothing until it can.
 - Optional hidden codes protect against shoulder surfing.
 
 ## What it does not do

@@ -2,21 +2,28 @@
 
 | Command | What it does |
 | --- | --- |
-| `swift build` | Debug build. |
-| `swift test` | Runs `TwoFACoreTests`. |
-| `swift run 2FA-vlv` | Runs the debug app from SwiftPM. |
-| `./scripts/package-app.sh` | Release build and `dist/2FA-vlv.app` (ad-hoc signed). |
-| `swift build && ./scripts/package-app.sh && open dist/2FA-vlv.app` | Build, package, launch. |
-| `./scripts/package-release.sh 1.0.0` | `dist/2FA-vlv-1.0.0-macos-unsigned.zip` plus `.sha256`. |
-| `./scripts/make-icns.sh` | Regenerates icon PNGs, iconset and `AppIcon.icns`. |
-| `./scripts/prepare-sourceforge-release.sh 1.0.0` | Builds `dist/sourceforge/v1.0.0/` (zip, sha256, readme). |
-| `./scripts/publish-sourceforge.sh` | Uploads that folder to SourceForge via rsync/SSH. |
+| `npm ci` | Installs the interface tools. |
+| `npm run dev` | The interface in a browser at `127.0.0.1:1431`, with fictional data. |
+| `npm run tauri dev` | The app, with live reload. |
+| `npm run check` / `npm test` | Checks types / tests the interface rules. |
+| `cargo test --workspace` | Tests the Rust code. |
+| `cargo clippy --workspace --all-targets -- -D warnings` | Lints it. |
+| `./scripts/parity.sh [cases]` | Compares the rules with the Swift version. Needs Swift. |
+| `./scripts/package-app.sh` | Builds and signs `dist/2FA-vlv.app`. |
+| `./scripts/package-release.sh` | The same, plus the ZIP and its `.sha256`. |
+| `./scripts/prepare-sourceforge-release.sh` | Collects the files for SourceForge. |
+| `./scripts/publish-sourceforge.sh` | Uploads them with SSH. |
+| `./scripts/generate-app-icon.py` | Renders the icons from `Support/*.svg`. |
+| `./scripts/fake-vault.py FOLDER [ACCOUNTS]` | Writes a vault with fictional accounts. |
 
-## Environment variables
+## Test without touching your data
 
-| Variable | Used by | Default |
-| --- | --- | --- |
-| `APP_VERSION` | `package-app.sh` | `1.0.0` |
-| `APP_BUILD` | `package-app.sh` | `1` |
-| `CODESIGN_IDENTITY` | `package-app.sh` | `-` (ad-hoc) |
-| `BUILD_NUMBER` | `package-release.sh` | `1` |
+```bash
+./scripts/fake-vault.py /tmp/2fa-test
+```
+
+```bash
+TWOFA_DATA_DIR=/tmp/2fa-test dist/2FA-vlv.app/Contents/MacOS/2FA-vlv
+```
+
+With `TWOFA_DATA_DIR`, the vault, the Keychain item and the preferences (`dev.vlv.2fa-vlv.test`) are all separate.

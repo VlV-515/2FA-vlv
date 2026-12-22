@@ -2,7 +2,7 @@
 
 ## Read and copy codes
 
-Each row shows the service, the account, the current code and a countdown ring. The ring turns amber under 10 s and red under 5 s (the number inside always shows the seconds). **Click a row** to copy the code.
+Each row shows the service, the account, the current code and a countdown ring. The ring turns amber under 10 s and red under 5 s (the number inside always shows the seconds). **Click the code**, or the button next to it, to copy it.
 
 ## Add an account
 
@@ -18,9 +18,9 @@ Each row shows the service, the account, the current code and a countdown ring. 
 
 ## Organize
 
-- **Favorites:** right-click → *Add to Favorites*. They appear first.
+- **Favorites:** right-click, or the `⋯` button → *Add to Favorites*. They appear first.
 - **Folders:** **+ → Manage Folders...** to create, rename, reorder and delete. Right-click an account → *Move to Folder*. Deleting a folder keeps its accounts.
-- **Order:** drag rows inside their section. Reordering is off while searching.
+- **Order:** drag rows inside their section, or press `⌥↑` and `⌥↓` on one. Reordering is off while searching.
 - **Search:** type in the search box; matches service and account name.
 
 ## HOTP accounts
@@ -33,7 +33,7 @@ With the menu bar icon on, click it for a quick popover, right-click for the men
 
 ## Lock
 
-`⌘L` locks the app (when the lock is enabled in Settings → Security). It also locks on inactivity and when the Mac sleeps.
+`⌘L` locks the app (when the lock is enabled in Settings → Security). It also locks after some time without use and when the Mac or its display sleeps. Settings is locked too.
 
 ## Keyboard
 

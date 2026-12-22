@@ -2,16 +2,13 @@
 
 | Path | Role |
 | --- | --- |
-| `Sources/TwoFACore/Models.swift` | `Account`, `Folder`, `OTPKind`, `OTPAlgorithm` |
-| `Sources/TwoFACore/Base32.swift` | RFC 4648 Base32 encode/decode/normalize |
-| `Sources/TwoFACore/OTP.swift` | HOTP/TOTP/Steam generation, `secondsRemaining` |
-| `Sources/TwoFACore/OTPAuthURI.swift` | parse/build `otpauth://` |
-| `Sources/TwoFACore/LastPassImporter.swift` | LastPass Authenticator JSON to accounts + folders |
-| `Sources/TwoFACore/AccountStore.swift` | persistence, sections, move, merge, folders |
-| `Sources/TwoFACore/SecretStore.swift` | Keychain / in-memory secret stores |
-| `Sources/TwoFAvlv/App/AppDelegate.swift` | windows, main menu, status item, popover, hotkey wiring |
-| `Sources/TwoFAvlv/App/AppLocalization.swift` | `AppCopy` English + Spanish strings |
-| `Sources/TwoFAvlv/App/AppBranding.swift` | name, version, URLs, icons |
-| `Sources/TwoFAvlv/Services/*` | settings, clipboard, QR, lock, hotkey, login item |
-| `Sources/TwoFAvlv/UI/*` | SwiftUI views and `AppState` |
-| `scripts/*` | packaging and icon generation |
+| `crates/core/src/{otp,base32,uri,lastpass}.rs` | Codes, keys, links, LastPass backups |
+| `crates/core/src/{model,accounts,vault}.rs` | Accounts and folders, their order, `vault.json` plus secrets |
+| `crates/core/src/{settings,brand,text}.rs` | Preferences, badge colors, texts |
+| `crates/core/parity`, `examples` | Comparison with Swift, and the benchmark |
+| `src-tauri/src/{lib,model,commands}.rs` | Start, shared state, commands |
+| `src-tauri/src/{windows,menus}.rs` | Windows, menu bar list, menus |
+| `src-tauri/src/{lock,keychain,defaults,clipboard,qr,hotkey,login_item,links}.rs` | One macOS service each |
+| `src/lib/*.ts` | State, actions, rules without a screen, demo data |
+| `src/components/*.svelte` | Views |
+| `scripts/*` | Packaging, icons, parity, fictional data |

@@ -1,17 +1,14 @@
 # Release
 
-Version scheme: `MAJOR.MINOR.PATCH`. First release: `v1.0.0` (first public build).
+Versions follow `MAJOR.MINOR.PATCH`. The version lives in `package.json` and `Cargo.toml`; `package-app.sh` stops if they differ.
 
-## Checklist
+1. Change both, and run `npm install --package-lock-only` and `cargo check`.
+2. Write `.github/release-notes/vX.Y.Z.md`, and update the version and links in `README.md`.
+3. Run `npm run check`, `npm test`, `cargo test --workspace`, clippy, and `./scripts/parity.sh`.
+4. Run `./scripts/package-release.sh`. It also stops if the binary contains the home folder of the builder.
+5. Open the packaged app with fictional data ([how](commands.md#test-without-touching-your-data)).
+6. Commit, tag `vX.Y.Z`, push, and create the GitHub release with the ZIP and its `.sha256`.
+7. Upload the same files to [SourceForge](sourceforge.md).
+8. Download the ZIP from both sites and check it.
 
-1. Update version defaults in `scripts/package-app.sh`, `scripts/package-release.sh` and the fallback in `Sources/TwoFAvlv/App/AppBranding.swift`.
-2. Add `.github/release-notes/vX.Y.Z.md`.
-3. `swift build && swift test`.
-4. `./scripts/package-release.sh X.Y.Z`.
-5. Commit: `chore: prepare release vX.Y.Z`. Tag: `git tag vX.Y.Z`.
-6. Push and tag only when ready; create the GitHub release with the zip and `.sha256`.
-7. Prepare SourceForge files: `./scripts/prepare-sourceforge-release.sh X.Y.Z` (see [sourceforge.md](sourceforge.md)).
-
-## Signing
-
-Default is ad-hoc. For a Developer ID build: `CODESIGN_IDENTITY="Developer ID Application: ..." ./scripts/package-app.sh`. Notarization is not scripted yet.
+Builds are ad-hoc signed and not notarized.

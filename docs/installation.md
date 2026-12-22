@@ -1,35 +1,30 @@
 # Installation
 
-## Requirements
+## Download
 
-- macOS 13 (Ventura) or later.
-- Swift 5.9+ toolchain (Xcode, or Command Line Tools: `xcode-select --install`).
+Needs macOS 13 or newer on Apple silicon. Get the ZIP from [Releases](https://github.com/VlV-515/2FA-vlv/releases), unzip it, and move `2FA-vlv.app` to `/Applications`. Quit an older version first; the new one keeps its accounts and settings.
 
-## Build and run
+## Build from source
+
+Needs Rust 1.88 or newer, Node.js 22 or newer, and the Xcode Command Line Tools.
 
 ```bash
-git clone https://github.com/VlV-515/2fa-vlv.git
-cd 2fa-vlv
-swift build && ./scripts/package-app.sh && open dist/2FA-vlv.app
+git clone https://github.com/VlV-515/2FA-vlv.git
+cd 2FA-vlv
+./scripts/package-app.sh
 ```
 
-`package-app.sh` makes `dist/2FA-vlv.app` (release build, ad-hoc signed). Move it to `/Applications` if you like.
+The result is `dist/2FA-vlv.app`.
 
 ## First launch
 
-The app is ad-hoc signed, not notarized. If macOS blocks it: right-click the app, choose **Open**, confirm.
+The app is ad-hoc signed, not notarized. If macOS blocks it, Control-click the app, choose **Open**, and confirm.
 
-On first use macOS may ask for:
+macOS may ask for:
 
-- **Keychain access**, when secrets are saved. Choose **Always Allow**.
-- **Screen Recording**, only when you use *Capture Screen Area* to scan a QR code.
-- **Touch ID / password**, only if you enable the lock.
-
-## Run without packaging
-
-```bash
-swift run 2FA-vlv
-```
+- **Keychain access**, when secrets are saved, and once more after an update. Choose **Always Allow**.
+- **Screen Recording**, only when you use *Capture Screen Area* to read a QR code.
+- **Touch ID or password**, only if you turn the lock on.
 
 ## Uninstall
 

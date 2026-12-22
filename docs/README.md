@@ -11,10 +11,12 @@ Guides for people who use or hack on 2FA-vlv.
 | [Architecture](architecture.md) | Code layout and data flow |
 | [Design](design.md) | Visual system, logo, accessibility |
 | [Commands](commands.md) | Build, test, package, icon, release |
+| [Benchmarks](benchmarks.md) | Comparison with the Swift version |
+| [Migration](migration/blueprint.md) | Plan and exceptions of the move to Rust |
 | [Release](release.md) | Versioning and release checklist |
 | [SourceForge](sourceforge.md) | Mirror/download page setup |
 | [Contributing](contributing.md) | Conventions, commits, tests |
 | [Roadmap](roadmap.md) | What is next, and what is out of scope |
 | [Léeme (español)](README.es.md) | Resumen en español |
 
-![2FA-vlv icon](images/app-icon.png)
+<img src="../Support/AppIcon.png" width="128" alt="App icon">

@@ -1,38 +1,47 @@
 # Architecture
 
-Swift Package with three targets.
-
 ```
-TwoFACore   (library, no UI)   <-- TwoFACoreTests
-TwoFAvlv    (executable)  --> TwoFACore
+src (Svelte)  --commands-->  src-tauri (macOS)  -->  crates/core (rules)
+              <--"state"---
 ```
 
-## TwoFACore
+Rust is the only owner of the data. A window asks for a change with a command; the change is saved, and every open window receives the new state and asks for the list again.
 
-- `Account`, `Folder`, `OTPKind` (totp/hotp/steam), `OTPAlgorithm` (SHA1/256/512).
-- `Base32`: decode/encode/normalize/validate.
-- `OTP`: RFC 4226 truncation over CryptoKit HMAC; TOTP counter = floor(t / period); Steam alphabet `23456789BCDFGHJKMNPQRTVWXY`.
-- `OTPAuthURI`: parse and build `otpauth://` links.
-- `LastPassImporter`: LastPass Authenticator JSON to accounts and folders. Folder ids 0 and 1 are built-ins and are skipped.
-- `AccountStore` (`ObservableObject`): load/persist, sections (favorites, folders, unfiled), move, merge, folder CRUD. Chooses Keychain or inline secrets.
-- `SecretStoring`: `KeychainSecretStore` (single item) and `MemorySecretStore` (tests).
+## `crates/core`
 
-## TwoFAvlv
+Rules without macOS, with `#![forbid(unsafe_code)]`.
 
-- `App/AppDelegate`: creates the main, settings and about windows, builds the main menu, owns the status item and popover, registers the hotkey, reacts to settings changes via Combine.
-- `UI/AppState`: shared actions (copy, import, requests to open editor/folders), toast, alerts.
-- `Services/`: `AppSettings` (UserDefaults), `LockManager`, `ClipboardService`, `QRScanner`, `HotKeyManager`, `LaunchAtLogin`.
-- `UI/`: SwiftUI views. Every row owns a `TimelineView` (0.25 s) so only visible rows recompute codes and dragging stays smooth.
-- `App/AppLocalization`: `AppCopy`, all strings in English and Spanish.
+| Module | Contents |
+| --- | --- |
+| `otp`, `base32` | TOTP, HOTP and Steam codes (RFC 4226 and 6238) |
+| `uri`, `lastpass` | `otpauth://` links and LastPass backups |
+| `accounts` | Accounts, folders, order, sections and search |
+| `vault` | `vault.json` plus the secrets, and what to do when either fails |
+| `settings`, `brand`, `text` | Preferences, badge colors, and the texts shared with the interface |
 
-## Data flow
+## `src-tauri`
 
-```
-View --action--> AppState / AccountStore --persist--> vault.json (+ Keychain)
-AccountStore --@Published--> SwiftUI
-AppSettings --Combine--> AppDelegate (menu, status item, hotkey)
-```
+| File | Contents |
+| --- | --- |
+| `model.rs` | Shared state behind one mutex, and the test folder `TWOFA_DATA_DIR` |
+| `commands.rs` | Everything the interface can ask for |
+| `windows.rs`, `menus.rs` | Main window, settings, menu bar list, menus |
+| `lock.rs` | Touch ID or password, inactivity, sleep |
+| `keychain.rs`, `defaults.rs` | Secrets and preferences, in the format of version 1.0.0 |
+| `clipboard.rs`, `qr.rs`, `hotkey.rs`, `login_item.rs`, `links.rs` | One macOS service each |
 
-## Tests
+Each window is a web view that exists only while it is open. The app keeps running without windows.
 
-`swift test` covers RFC 4226 and RFC 6238 vectors (SHA1/256/512), Base32, URI parsing, LastPass import, and the store (persistence modes, fallback, sections, move, merge).
+## `src`
+
+`lib/app.svelte.ts` holds the state of a window and its actions, `lib/logic.ts` the rules without a screen, and `lib/demo.ts` fictional data for `npm run dev`. `app.css` has the Ayu tokens. All texts are in `lib/texts.json`, in English and Spanish.
+
+## What the interface receives
+
+- Lists never carry secrets. The form of one account does, on request.
+- With *Hide codes* on, a code is sent only after its click.
+- While the app is locked, lists and codes are empty and changes are refused.
+
+## Compatibility
+
+`scripts/parity.sh` compiles the Swift sources of `legacy/swift` and compares them with the Rust rules over random cases: codes, links, backups, badge colors, edits, and vaults written by each version and read by the other.

@@ -3,7 +3,7 @@
 SourceForge is a secondary mirror for 2FA-vlv release files. GitHub Releases remain the primary source.
 
 - Public project: <https://sourceforge.net/projects/2fa-vlv/>
-- Release folder after upload: <https://sourceforge.net/projects/2fa-vlv/files/v1.0.0/>
+- Release folder after upload: <https://sourceforge.net/projects/2fa-vlv/files/v2.0.0/>
 - Username: `vlv`
 
 > The SourceForge project is not registered yet. Register it with the unix name `2fa-vlv`; that value is the `PROJECTNAME` in file paths.
@@ -11,22 +11,22 @@ SourceForge is a secondary mirror for 2FA-vlv release files. GitHub Releases rem
 ## Prepare local files
 
 ```sh
-./scripts/prepare-sourceforge-release.sh 1.0.0
+./scripts/prepare-sourceforge-release.sh
 ```
 
 Creates (the `dist/` folder is gitignored):
 
 ```text
-dist/sourceforge/v1.0.0/2FA-vlv-1.0.0-macos-unsigned.zip
-dist/sourceforge/v1.0.0/2FA-vlv-1.0.0-macos-unsigned.zip.sha256
-dist/sourceforge/v1.0.0/readme.md
+dist/sourceforge/v2.0.0/2FA-vlv-2.0.0-macos-arm64-unsigned.zip
+dist/sourceforge/v2.0.0/2FA-vlv-2.0.0-macos-arm64-unsigned.zip.sha256
+dist/sourceforge/v2.0.0/README-v2.0.0.md
 ```
 
-`readme.md` appears as release notes in the SourceForge file browser.
+`README-v2.0.0.md` appears as release notes in the SourceForge file browser.
 
 ## Upload with the web UI
 
-1. Open the project, go to Files, add folder `v1.0.0`.
+1. Open the project, go to Files, add folder `v2.0.0`.
 2. Upload the three files above.
 3. Mark the ZIP as the default macOS download if asked.
 
@@ -36,10 +36,10 @@ dist/sourceforge/v1.0.0/readme.md
 ./scripts/publish-sourceforge.sh
 ```
 
-Uploads to `/home/frs/project/2fa-vlv/v1.0.0/` (override with `VERSION=x.y.z`). Direct download:
+Uploads to `/home/frs/project/2fa-vlv/v2.0.0/`. Direct download:
 
 ```text
-https://sourceforge.net/projects/2fa-vlv/files/v1.0.0/2FA-vlv-1.0.0-macos-unsigned.zip/download
+https://sourceforge.net/projects/2fa-vlv/files/v2.0.0/2FA-vlv-2.0.0-macos-arm64-unsigned.zip/download
 ```
 
 ## SSH key setup

@@ -1,129 +1,83 @@
+<div align="center">
+
+<img src="Support/AppIcon.png" width="148" alt="2FA-vlv icon: an amber key. Its head is a countdown ring and its teeth are the digits of a code">
+
 # 2FA-vlv
 
-<p align="center">
-  <img src="docs/images/app-icon.png" width="128" height="128" alt="2FA-vlv app icon">
-</p>
+**Your two-factor codes, one click away.**
+
+A small authenticator for the Mac.<br>
+Free, open source, and offline.
+
+[**Download v2.0.0**](https://github.com/VlV-515/2FA-vlv/releases/tag/v2.0.0) · [Install](#install) · [Usage](docs/usage.md) · [What's new](.github/release-notes/v2.0.0.md) · [Español](docs/README.es.md)
+
+<img alt="Version 2.0.0" src="https://img.shields.io/badge/version-2.0.0-E6B450?style=flat-square&labelColor=0B0E14">
+<img alt="macOS 13 or newer" src="https://img.shields.io/badge/macOS-13%2B-73B8FF?style=flat-square&logo=apple&logoColor=white&labelColor=0B0E14">
+<img alt="Built with Rust and Tauri 2" src="https://img.shields.io/badge/Rust-Tauri%202-F26D78?style=flat-square&logo=rust&logoColor=white&labelColor=0B0E14">
+<img alt="MIT license" src="https://img.shields.io/badge/license-MIT-7FD962?style=flat-square&labelColor=0B0E14">
+
+<img src="docs/assets/readme/main.png" width="820" alt="The list of accounts in the dark and the light theme, with codes and countdown rings">
+
+<sub>Fictional accounts.</sub>
+
+</div>
+
+## Features
+
+- **Click a code to copy it.** It leaves the clipboard after 30 seconds, and clipboard managers that respect concealed items skip it.
+- **Always at hand.** Open the list from the menu bar, or show the window with `⌃⌥⌘2` if you turn the shortcut on.
+- **Easy to fill.** Import a LastPass Authenticator backup, paste an `otpauth://` link, read a QR code from an image or the screen, or type the key.
+- **Every common type.** Time-based (TOTP), counter-based (HOTP) and Steam Guard; SHA-1, SHA-256 and SHA-512; 4 to 10 digits.
+- **In your order.** Favorites, folders, search, and drag to reorder.
+- **Locked if you want.** Touch ID or your password, after some minutes without use or when the Mac sleeps.
+- **Dark, light, or system theme**, with the Ayu palette. English and Spanish.
+- **Private.** No account, network, analytics, or cloud. The keys stay in the Keychain of your Mac.
 
 <p align="center">
-  <strong>Two-factor codes for your Mac. Open source, offline, and simpler than the original.</strong><br>
-  Open it. Click a code. Paste it. Done.
+  <img src="docs/assets/readme/settings-dark.png" width="59%" alt="General settings in the dark theme">
+  <img src="docs/assets/readme/add-light.png" width="35%" alt="The form to add an account, in the light theme">
 </p>
 
-<p align="center">
-  <a href="https://github.com/VlV-515/2fa-vlv">View source</a>
-  ·
-  <a href="https://github.com/VlV-515/2fa-vlv/releases">Releases</a>
-  ·
-  <a href="https://sourceforge.net/projects/2fa-vlv/">SourceForge</a>
-  ·
-  <a href="#get-2fa-vlv">Get it</a>
-  ·
-  <a href="#using-2fa-vlv">How it works</a>
-  ·
-  <a href="#language">Languages</a>
-  ·
-  <a href="docs/README.es.md">Leer en español</a>
-</p>
+## Install
 
-<p align="center">
-  <img src="https://img.shields.io/badge/macOS-13%2B-000000?logo=apple&logoColor=white" alt="macOS 13 or later">
-  <img src="https://img.shields.io/badge/Swift-5.9%2B-F05138?logo=swift&logoColor=white" alt="Swift 5.9 or later">
-  <img src="https://img.shields.io/badge/Cloud%20sync-None%20(offline)-2D7FF9" alt="No cloud, offline only">
-  <img src="https://img.shields.io/badge/Price-Free-2DA44E" alt="Free to use">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-8A2BE2" alt="MIT License"></a>
-</p>
+1. Download `2FA-vlv-2.0.0-macos-arm64-unsigned.zip` and its `.sha256` file from the [2.0.0 release](https://github.com/VlV-515/2FA-vlv/releases/tag/v2.0.0). [SourceForge](https://sourceforge.net/projects/2fa-vlv/) is the mirror.
+2. Optional but recommended: check the download from the folder that contains both files.
 
-2FA-vlv is a native Mac authenticator for people who sign in to a lot of things. It shows live 6-digit codes with a countdown ring, copies a code with one click, and keeps your secrets on your Mac. Nothing leaves your machine.
+   ```bash
+   shasum -a 256 -c 2FA-vlv-2.0.0-macos-arm64-unsigned.zip.sha256
+   ```
 
-No account. No subscription. No telemetry. No server. Just your codes.
+3. Unzip it and move `2FA-vlv.app` to `/Applications`.
+4. On the first launch, Control-click the app and choose **Open** if Gatekeeper asks.
 
-<p align="center">
-  <img src="docs/images/menu-bar-popover.png" width="360" alt="2FA-vlv menu bar popover with account list (emails and codes blurred)">
-</p>
+It needs macOS 13 or newer and a Mac with Apple silicon. On an Intel Mac, [build it from source](docs/installation.md#build-from-source). If you come from version 1.0.0, your accounts and settings stay.
 
-## Why 2FA-vlv?
+> **Signing status:** v2.0.0 is ad-hoc signed. It has no Apple Developer ID and is not notarized, so Gatekeeper may warn on the first launch.
 
-- **Dead simple.** One window, one search box, one click to copy. Nothing else in your way.
-- **Open source.** Read every line, build it yourself, change it. MIT licensed.
-- **Yours alone.** Secrets live in the macOS Keychain (or a `0600` file if you prefer). No cloud, no sign-in.
-- **Bring your codes.** Import your LastPass Authenticator backup in one step. Add others from a `otpauth://` link or a QR code.
-- **Stays organized.** Favorites, folders, drag-and-drop order, and a colored badge per service.
-- **Fast from anywhere.** Menu bar popover and an optional global shortcut (`⌃⌥⌘2`).
-- **Your language.** English by default, Spanish one click away.
+> **Keep your recovery codes.** There is no cloud and no export yet: if you lose the Mac, you lose the codes.
 
-## At a glance
+## Performance
 
-| 2FA-vlv does | 2FA-vlv deliberately does not do |
-| --- | --- |
-| Generates TOTP, HOTP and Steam Guard codes (SHA1, SHA256, SHA512, 4-10 digits) | Sync through iCloud or any server |
-| Imports LastPass Authenticator JSON backups | Replace a password manager |
-| Adds accounts by hand, `otpauth://` link, QR image or screen capture | Run on iPhone, Windows, Linux or the web |
-| Stores secrets in the Keychain, locks with Touch ID or password | Send analytics or crash reports |
-| Clears copied codes from the clipboard automatically | Encrypted export (not yet) |
+With codes on screen, this version uses about a third of the CPU of the Swift one. It is also larger and needs more memory, because the interface is a web view. [See the full comparison](docs/benchmarks.md).
 
-## Get 2FA-vlv
-
-Requirements: macOS 13 or later and the Swift toolchain (Xcode or Command Line Tools).
+## Development
 
 ```bash
-git clone https://github.com/VlV-515/2fa-vlv.git
-cd 2fa-vlv
-swift build && ./scripts/package-app.sh && open dist/2FA-vlv.app
+npm ci
+npm run check && npm test
+cargo test --workspace
+./scripts/package-app.sh
 ```
 
-Prebuilt zips are on the [Releases](https://github.com/VlV-515/2fa-vlv/releases) page and on [SourceForge](https://sourceforge.net/projects/2fa-vlv/). They are ad-hoc signed, so on first launch right-click the app and choose **Open**.
-
-## Using 2FA-vlv
-
-1. **Import or add accounts.** Use **+ → Import LastPass Backup...** or **+ → Add Account...**.
-2. **Click a code** to copy it. It is cleared from the clipboard after 30 seconds (configurable).
-3. **Organize.** Right-click an account to favorite it, move it to a folder, edit it or delete it. Drag to reorder.
-4. **Harden it (optional).** In **Settings → Security** turn on Touch ID / password lock and auto-lock.
-
-### Import from LastPass Authenticator
-
-Export your accounts from LastPass Authenticator as a JSON backup, then **+ → Import LastPass Backup...**. Folders and favorites come along. Accounts you already have are skipped. Your backup file stays where it is; 2FA-vlv only reads it.
-
-### Optional features
-
-Every extra is a switch in Settings, so you keep the app as minimal as you like:
-
-| Feature | Where |
+| Folder | Contents |
 | --- | --- |
-| Hide codes until clicked | Settings → General |
-| Menu bar icon and global shortcut | Settings → General |
-| Launch at login | Settings → General |
-| Keychain storage | Settings → Security |
-| Touch ID / password lock, auto-lock | Settings → Security |
-| Clear clipboard after copy | Settings → Security |
+| `crates/core` | Codes, links, import, accounts and vault, without `unsafe` |
+| `src-tauri` | macOS: windows, menus, Keychain, lock, clipboard, QR codes |
+| `src` | Interface, in Svelte |
+| `Support` | Icon sources |
+| `docs` | [Usage, settings, security, architecture, releases](docs/README.md) |
+| `legacy/swift` | The Swift version, 1.0.0 |
 
-## Screenshots
+## License
 
-| General | Security |
-| --- | --- |
-| ![General settings](docs/images/settings-general.png) | ![Security settings](docs/images/settings-security.png) |
-| **Data** | **About** |
-| ![Data settings](docs/images/settings-data.png) | ![About screen](docs/images/about.png) |
-
-Emails and codes in the screenshots are blurred.
-
-## Language
-
-2FA-vlv starts in English. Switch to Spanish (🇲🇽) or back to English (🇺🇸) in **Settings → General**. The change is instant.
-
-## Security notes
-
-- Secrets are stored in one Keychain item. If you turn Keychain off they live in `~/Library/Application Support/2FA-vlv/vault.json` with `0600` permissions.
-- Copied codes are flagged as concealed so clipboard managers (like paste-vlv) skip them.
-- Ad-hoc signed builds can make macOS ask for Keychain access again after an update. Choose **Always Allow**.
-- A lost or wiped Mac means lost codes. Keep recovery codes for important accounts. Backups are on the roadmap.
-
-## Project
-
-- Source: [github.com/VlV-515/2fa-vlv](https://github.com/VlV-515/2fa-vlv)
-- Downloads: [sourceforge.net/projects/2fa-vlv](https://sourceforge.net/projects/2fa-vlv/)
-- Author: [VlV-515](https://github.com/VlV-515)
-- Docs for people: [docs/](docs/README.md)
-- License: [MIT](LICENSE)
-
-Part of the VlV family of small, native Mac tools, like [paste-vlv](https://github.com/VlV-515/paste-vlv) and [caffeine-vlv](https://github.com/VlV-515/caffeine-vlv).
+[MIT](LICENSE). Part of a family of small Mac tools, with [Paste vlv](https://github.com/VlV-515/paste-vlv) and [Screen size vlv](https://github.com/VlV-515/screen-size-vlv).
