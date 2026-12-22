@@ -6,7 +6,7 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 VERSION="$(node -p "require('$ROOT_DIR/package.json').version")"
 TAG="v$VERSION"
 DEFAULT_SOURCEFORGE_USERNAME="vlv"
-DEFAULT_SOURCEFORGE_PROJECT="2fa-vlv"
+DEFAULT_SOURCEFORGE_PROJECT="vlv-2fa"
 
 if [[ $# -gt 2 ]]; then
   echo "Usage: $0 [SOURCEFORGE_USERNAME] [SOURCEFORGE_PROJECT]"

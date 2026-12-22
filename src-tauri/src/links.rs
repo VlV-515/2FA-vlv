@@ -20,7 +20,7 @@ impl Link {
         match self {
             Self::Profile => "https://github.com/VlV-515",
             Self::Project => "https://github.com/VlV-515/2FA-vlv",
-            Self::Sourceforge => "https://sourceforge.net/projects/2fa-vlv/",
+            Self::Sourceforge => "https://sourceforge.net/projects/vlv-2fa/",
             Self::Releases => "https://github.com/VlV-515/2FA-vlv/releases",
             Self::License => "https://github.com/VlV-515/2FA-vlv/blob/main/LICENSE",
         }

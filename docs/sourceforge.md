@@ -2,11 +2,11 @@
 
 SourceForge is a secondary mirror for 2FA-vlv release files. GitHub Releases remain the primary source.
 
-- Public project: <https://sourceforge.net/projects/2fa-vlv/>
-- Release folder after upload: <https://sourceforge.net/projects/2fa-vlv/files/v2.0.0/>
+- Public project: <https://sourceforge.net/projects/vlv-2fa/>
+- Release folder after upload: <https://sourceforge.net/projects/vlv-2fa/files/v2.0.0/>
 - Username: `vlv`
 
-> The SourceForge project is not registered yet. Register it with the unix name `2fa-vlv`; that value is the `PROJECTNAME` in file paths.
+The name of the project there is `vlv-2fa`, not the one of the repository.
 
 ## Prepare local files
 
@@ -36,10 +36,10 @@ dist/sourceforge/v2.0.0/README-v2.0.0.md
 ./scripts/publish-sourceforge.sh
 ```
 
-Uploads to `/home/frs/project/2fa-vlv/v2.0.0/`. Direct download:
+Uploads to `/home/frs/project/vlv-2fa/v2.0.0/`. Direct download:
 
 ```text
-https://sourceforge.net/projects/2fa-vlv/files/v2.0.0/2FA-vlv-2.0.0-macos-arm64-unsigned.zip/download
+https://sourceforge.net/projects/vlv-2fa/files/v2.0.0/2FA-vlv-2.0.0-macos-arm64-unsigned.zip/download
 ```
 
 ## SSH key setup

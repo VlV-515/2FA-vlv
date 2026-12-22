@@ -40,7 +40,7 @@ Free, open source, and offline.
 
 ## Install
 
-1. Download `2FA-vlv-2.0.0-macos-arm64-unsigned.zip` and its `.sha256` file from the [2.0.0 release](https://github.com/VlV-515/2FA-vlv/releases/tag/v2.0.0). [SourceForge](https://sourceforge.net/projects/2fa-vlv/) is the mirror.
+1. Download `2FA-vlv-2.0.0-macos-arm64-unsigned.zip` and its `.sha256` file from the [2.0.0 release](https://github.com/VlV-515/2FA-vlv/releases/tag/v2.0.0). [SourceForge](https://sourceforge.net/projects/vlv-2fa/) is the mirror.
 2. Optional but recommended: check the download from the folder that contains both files.
 
    ```bash
