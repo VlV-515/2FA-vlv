@@ -16,6 +16,9 @@ if ! command -v cargo >/dev/null; then
   exit 1
 fi
 
+# From scripts/local-certificate.sh, if it was used on this Mac.
+LOCAL_IDENTITY="$(security find-identity -p codesigning | awk '/"2FA-vlv local"/ { print $2; exit }')"
+
 cd "$ROOT_DIR"
 VERSION="$(node -p "require('./package.json').version")"
 CARGO_VERSION="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml)"
@@ -40,9 +43,15 @@ fi
 mkdir -p "$ROOT_DIR/dist"
 rm -rf "$APP_DIR"
 ditto "$BUILT_APP" "$APP_DIR"
-codesign --force --deep --sign - "$APP_DIR"
+if [[ -n "$LOCAL_IDENTITY" ]]; then
+  codesign --force --deep --timestamp=none --sign "$LOCAL_IDENTITY" "$APP_DIR"
+  SIGNATURE="local certificate"
+else
+  codesign --force --deep --sign - "$APP_DIR"
+  SIGNATURE="ad-hoc only"
+fi
 codesign --verify --deep --strict "$APP_DIR"
 
 echo "Packaged $APP_DIR"
 echo "Version $VERSION"
-echo "Signature: ad-hoc only. No Developer ID. Not notarized."
+echo "Signature: $SIGNATURE. No Developer ID. Not notarized."

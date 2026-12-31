@@ -121,6 +121,7 @@ mod tests {
             clear_clipboard_seconds: 60,
             show_menu_bar_icon: false,
             global_hot_key: true,
+            auto_update: false,
         };
         domain.0.save_changes(&Settings::default(), &after);
         assert_eq!(domain.0.load(), after);

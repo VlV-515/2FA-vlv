@@ -11,6 +11,8 @@
 | `./scripts/parity.sh [cases]` | Compares the rules with the Swift version. Needs Swift. |
 | `./scripts/package-app.sh` | Builds and signs `dist/2FA-vlv.app`. |
 | `./scripts/package-release.sh` | The same, plus the ZIP and its `.sha256`. |
+| `./scripts/local-certificate.sh` | Creates the certificate that signs the app on this Mac, once. |
+| `./scripts/package-update.sh` | Signs the update package and writes `latest.json`. |
 | `./scripts/prepare-sourceforge-release.sh` | Collects the files for SourceForge. |
 | `./scripts/publish-sourceforge.sh` | Uploads them with SSH. |
 | `./scripts/generate-app-icon.py` | Renders the icons from `Support/*.svg`. |

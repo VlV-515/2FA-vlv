@@ -17,6 +17,13 @@
       "dangerousDisableAssetCspModification": ["style-src"]
     }
   },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEU4QUE1RUFDNjk0QjRCNEYKUldSUFMwdHByRjZxNkdJRnJBUExPM05RV1NsUWZyemtOeVF6WjJzd1h3ZjFYaFhCVHh1QW1SYlcK",
+      "endpoints": ["https://github.com/<tu-usuario>/2FA-vlv/releases/latest/download/latest.json"],
+      "requireSignedVersion": true
+    }
+  },
   "bundle": {
     "active": true,
     "targets": ["app"],

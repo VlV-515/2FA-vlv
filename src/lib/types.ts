@@ -15,6 +15,16 @@ export interface Settings {
   clearClipboardSeconds: number;
   showMenuBarIcon: boolean;
   globalHotKey: boolean;
+  autoUpdate: boolean;
+}
+
+export interface Update {
+  phase: 'idle' | 'checking' | 'latest' | 'found' | 'downloading' | 'ready' | 'installing';
+  version: string | null;
+  /** Markdown. */
+  notes: string;
+  percent: number;
+  error: Failure | null;
 }
 
 export interface State {

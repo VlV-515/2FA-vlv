@@ -2,7 +2,7 @@
 import { invoke, isTauri } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
 import { palette, translate, type TextKey } from './logic';
-import type { Codes, Draft, Failure, Folder, LinkName, List, Request, Settings, State } from './types';
+import type { Codes, Draft, Failure, Folder, LinkName, List, Request, Settings, State, Update } from './types';
 
 export const PANES = ['general', 'security', 'data', 'about'] as const;
 export type Pane = (typeof PANES)[number];
@@ -24,6 +24,7 @@ export const app = $state({
   sheet: null as Sheet,
   notice: null as { title: string; message: string } | null,
   toast: '',
+  update: { phase: 'idle', version: null, notes: '', percent: 0, error: null } as Update,
 });
 
 export const t = (key: TextKey, values?: Record<string, string | number>): string =>
@@ -94,6 +95,8 @@ export const actions = {
   closePopover: () => call('close_popover'),
   open: (link: LinkName) => call('open_link', { link }),
   revealVault: () => call('reveal_vault'),
+  checkUpdate: () => call('check_update'),
+  installUpdate: () => call('install_update'),
 };
 
 let codeTimer = 0;
@@ -132,6 +135,8 @@ async function answerRequest() {
   else if (request?.kind === 'folders') app.sheet = { kind: 'folders' };
 }
 
+const refreshUpdate = async () => void (app.update = await call<Update>('update_status'));
+
 export async function start() {
   const light = matchMedia('(prefers-color-scheme: light)');
   const paint = () => (document.documentElement.dataset.theme = palette(app.state?.settings.theme ?? 'system', light.matches));
@@ -149,6 +154,7 @@ export async function start() {
     const here = { target: role };
     await Promise.all([
       listen<State>('state', (event) => void receive(event.payload)),
+      listen('update', () => void refreshUpdate()),
       listen<string>('pane', (event) => (app.pane = asPane(event.payload)), here),
       listen('request', () => void answerRequest(), here),
       listen<string>('delete', (event) => (app.sheet = { kind: 'delete', id: event.payload }), here),
@@ -165,5 +171,6 @@ export async function start() {
   addEventListener('focus', async () => {
     if (role === 'settings') app.state = await call<State>('state');
   });
+  if (role === 'settings') await refreshUpdate();
   await receive(await call<State>('state'));
 }

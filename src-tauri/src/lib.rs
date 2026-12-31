@@ -1,6 +1,6 @@
 //! macOS app of 2FA-vlv: windows, menus, Keychain, Touch ID, clipboard and QR codes.
 //!
-//! The rules live in `twofa-core`. This crate calls AppKit, Carbon, Core Image and
+//! The only network code is in `update.rs`. The rules live in `twofa-core`. This crate calls AppKit, Carbon, Core Image and
 //! LocalAuthentication, so it needs `unsafe`; every block states why it is sound.
 //!
 //! All state changes happen on the main thread: Tauri runs synchronous commands, menu events and
@@ -18,6 +18,7 @@ mod login_item;
 mod menus;
 mod model;
 mod qr;
+mod update;
 mod windows;
 
 use tauri::{AppHandle, Manager, RunEvent};
@@ -28,6 +29,7 @@ use model::Model;
 pub fn run() {
     let app = tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .on_menu_event(|app, event| menus::act(app, event.id().as_ref()))
         .invoke_handler(tauri::generate_handler![
             commands::state,
@@ -62,9 +64,13 @@ pub fn run() {
             commands::close_popover,
             commands::open_link,
             commands::reveal_vault,
+            update::update_status,
+            update::check_update,
+            update::install_update,
         ])
         .setup(|app| {
             app.manage(Model::load());
+            app.manage(update::Updates::default());
             let handle = app.handle();
             menus::update(handle);
             lock::install(handle);
@@ -75,6 +81,7 @@ pub fn run() {
             });
             commands::apply_hot_key(handle);
             windows::show_main(handle);
+            update::keep_looking(handle.clone());
             Ok(())
         })
         .build(tauri::generate_context!())

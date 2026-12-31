@@ -48,6 +48,8 @@ pub struct Settings {
     pub show_menu_bar_icon: bool,
     /// ⌃⌥⌘2 from any app.
     pub global_hot_key: bool,
+    /// Looks for new versions on its own.
+    pub auto_update: bool,
 }
 
 impl Default for Settings {
@@ -63,6 +65,7 @@ impl Default for Settings {
             clear_clipboard_seconds: 30,
             show_menu_bar_icon: true,
             global_hot_key: false,
+            auto_update: true,
         }
     }
 }

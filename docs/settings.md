@@ -29,4 +29,10 @@ Open with `⌘,`.
 
 ## About
 
-Icon, version, GitHub profile, GitHub and SourceForge project pages, releases, license.
+| Option | Default | Notes |
+| --- | --- | --- |
+| Look for updates automatically | on | At launch and every six hours. Installing always needs a click. |
+
+*Check now* and the menu item *Check for Updates...* work either way.
+
+Also: icon, version, GitHub profile, GitHub and SourceForge project pages, releases, license.

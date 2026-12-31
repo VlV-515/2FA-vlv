@@ -13,7 +13,9 @@ If Keychain writes fail, the app saves secrets in the vault file instead (so not
 
 ## What the app does
 
-- No network access. No analytics. No accounts.
+- No analytics. No accounts.
+- The only network use is the update check: it asks GitHub for `latest.json` at launch and every six hours, and downloads a new version only when you click. Nothing about your accounts is sent. Turn it off in Settings → About; *Check now* still works.
+- An update is installed only if it is signed with the key of the developer, for the version it claims to be.
 - Copied codes use the concealed pasteboard type, so well-behaved clipboard managers skip them, and are cleared after a delay.
 - Optional lock uses `LocalAuthentication` (Touch ID, Watch, or login password).
 - If the vault or the Keychain cannot be read, the app says so and writes nothing until it can.
@@ -23,7 +25,7 @@ If Keychain writes fail, the app saves secrets in the vault file instead (so not
 
 - It is not a password manager and does not encrypt `vault.json` when Keychain is off. Anyone with your user account and file access can read secrets in that mode.
 - No encrypted export or cloud backup yet. Losing the Mac means losing the codes. Keep recovery codes.
-- Builds are ad-hoc signed, not notarized.
+- Releases are signed with a local certificate, not with an Apple Developer ID, and are not notarized.
 - The LastPass backup you import contains plain secrets. Delete it after importing, or store it somewhere encrypted. This repo gitignores `data-example.json`.
 
 ## Reporting issues

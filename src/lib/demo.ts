@@ -11,7 +11,7 @@ const state: State = {
     language: parameters.get('language') === 'spanish' ? 'spanish' : 'english',
     theme: (parameters.get('theme') as State['settings']['theme']) ?? 'system',
     hideCodes: false, useKeychain: true, lockEnabled: parameters.has('lock'), autoLockMinutes: 5,
-    clearClipboard: true, clearClipboardSeconds: 30, showMenuBarIcon: true, globalHotKey: false,
+    clearClipboard: true, clearClipboardSeconds: 30, showMenuBarIcon: true, globalHotKey: false, autoUpdate: true,
   },
   locked: parameters.has('locked'),
   unlockFailed: false,
@@ -64,6 +64,13 @@ const fail = (key: string): never => {
 const commands: Record<string, (args: never) => unknown> = {
   list: ({ query }: { query: string }) => list(query),
   codes,
+  update_status: () => ({
+    phase: parameters.has('update') ? 'found' : 'idle',
+    version: parameters.has('update') ? '9.0.0' : null,
+    notes: parameters.has('update') ? '- A fictional change' : '',
+    percent: 0,
+    error: null,
+  }),
   reveal: ({ id }: { id: string }) => (revealed.add(id), codes()),
   copy_code: () => true,
   folders: () => folders,
@@ -92,7 +99,7 @@ const commands: Record<string, (args: never) => unknown> = {
     places.splice(-1, 0, { id, accounts: [] });
   },
 };
-const READS = ['state', 'list', 'codes', 'folders', 'account', 'is_valid_secret', 'take_request', 'set_editing', 'reveal', 'copy_code'];
+const READS = ['state', 'list', 'codes', 'folders', 'account', 'is_valid_secret', 'take_request', 'set_editing', 'reveal', 'copy_code', 'update_status'];
 
 export const demo = {
   async invoke(command: string, args: unknown = {}): Promise<unknown> {

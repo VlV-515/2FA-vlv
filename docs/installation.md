@@ -18,11 +18,11 @@ The result is `dist/2FA-vlv.app`.
 
 ## First launch
 
-The app is ad-hoc signed, not notarized. If macOS blocks it, Control-click the app, choose **Open**, and confirm.
+The app has no Apple Developer ID and is not notarized. If macOS blocks it, Control-click the app, choose **Open**, and confirm.
 
 macOS may ask for:
 
-- **Keychain access**, when secrets are saved, and once more after an update. Choose **Always Allow**.
+- **Keychain access**, when secrets are saved, and once more after an update of an ad-hoc signed build. Choose **Always Allow**.
 - **Screen Recording**, only when you use *Capture Screen Area* to read a QR code.
 - **Touch ID or password**, only if you turn the lock on.
 

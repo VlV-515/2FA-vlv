@@ -7,7 +7,7 @@ use tauri::{include_image, AppHandle, Emitter, Manager, WebviewWindow, Wry};
 use twofa_core::{text, Uuid};
 
 use crate::model::{Model, Request};
-use crate::{commands, lock, windows};
+use crate::{commands, lock, update, windows};
 
 const TRAY: &str = "main";
 const ICON: Image<'_> = include_image!("icons/tray.png");
@@ -24,6 +24,18 @@ fn item(
     MenuItem::with_id(app, id, text(language, key), true, keys)
 }
 
+/// "Check for Updates...", or the version found.
+fn update_item(app: &AppHandle) -> tauri::Result<MenuItem<Wry>> {
+    let language = app.state::<Model>().settings().language;
+    match update::version(app) {
+        Some(version) => {
+            let title = text(language, "updateTo").replace("{version}", &version);
+            MenuItem::with_id(app, "update", title, true, None::<&str>)
+        }
+        None => item(app, "check-update", "checkForUpdates", None),
+    }
+}
+
 /// Builds the menus again, in the current language, and shows or removes the icon.
 pub fn update(app: &AppHandle) {
     let result = main_menu(app).and_then(|menu| app.set_menu(menu)).and_then(|_| update_tray(app));
@@ -37,6 +49,7 @@ fn main_menu(app: &AppHandle) -> tauri::Result<Menu<Wry>> {
     let t = |key| Some(text(language, key));
     let application = SubmenuBuilder::new(app, "2FA-vlv")
         .item(&item(app, "about", "about", None)?)
+        .item(&update_item(app)?)
         .separator()
         .item(&item(app, "settings", "preferences", Some("Cmd+,"))?)
         .separator()
@@ -79,6 +92,7 @@ fn update_tray(app: &AppHandle) -> tauri::Result<()> {
         .separator()
         .item(&item(app, "settings", "preferences", None)?)
         .item(&item(app, "about", "about", None)?)
+        .item(&update_item(app)?)
         .separator()
         .item(&item(app, "quit", "quit", None)?)
         .build()?;
@@ -154,6 +168,11 @@ pub fn act(app: &AppHandle, item: &str) {
         "lock" => lock::lock(app),
         "settings" => windows::show_settings(app, "general"),
         "about" => windows::show_settings(app, "about"),
+        "update" => windows::show_settings(app, "about"),
+        "check-update" => {
+            update::look_now(app);
+            windows::show_settings(app, "about");
+        }
         "quit" => app.exit(0),
         _ => act_on_account(app, item),
     }

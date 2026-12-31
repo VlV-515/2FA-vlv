@@ -27,6 +27,7 @@ Rules without macOS, with `#![forbid(unsafe_code)]`.
 | `commands.rs` | Everything the interface can ask for |
 | `windows.rs`, `menus.rs` | Main window, settings, menu bar list, menus |
 | `lock.rs` | Touch ID or password, inactivity, sleep |
+| `update.rs` | Looks for, verifies and installs new versions. The only network code |
 | `keychain.rs`, `defaults.rs` | Secrets and preferences, in the format of version 1.0.0 |
 | `clipboard.rs`, `qr.rs`, `hotkey.rs`, `login_item.rs`, `links.rs` | One macOS service each |
 

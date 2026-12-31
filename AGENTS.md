@@ -1,6 +1,6 @@
 # 2FA-vlv agent guide
 
-Private, open-source, offline two-factor authenticator for macOS. Rust, Tauri 2 and Svelte 5.
+Private, open-source two-factor authenticator for macOS. Rust, Tauri 2 and Svelte 5.
 
 - Use the local `caveman` skill in `ultra` mode for this project.
 - Read `.claude/rules/*.md` before editing source. `.claude/skills/2fa-vlv-development/SKILL.md` has the workflow and the source map.
@@ -34,6 +34,6 @@ All commands: `docs/commands.md`.
 - Every user-facing text exists in English and Spanish. The default is English.
 - Every security or convenience feature stays optional.
 - Secrets never in logs, preferences or git. Only the form of one account receives a secret in the interface.
-- No network calls, analytics, iCloud or Electron.
+- No analytics, iCloud or Electron. The only network code is the update check in `src-tauri/src/update.rs`; it sends nothing about the accounts.
 - Keep the formats of `vault.json`, the Keychain item and the preferences: users update from 1.0.0.
 - Test with `TWOFA_DATA_DIR` and `scripts/fake-vault.py`, never with the real vault. Open the app only if the user agrees.

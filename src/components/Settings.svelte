@@ -6,6 +6,7 @@
   import type { Language, State, Theme } from '../lib/types';
   import Segments from './Segments.svelte';
   import Switch from './Switch.svelte';
+  import Updates from './Updates.svelte';
 
   const { state: shared }: { state: State } = $props();
   const settings = $derived(shared.settings);
@@ -125,8 +126,9 @@
           <img src={icon} alt="" width="92" height="92" draggable="false" />
           <h2>2FA-vlv</h2>
           <p class="muted">{t('tagline')}</p>
-          <p class="muted">{t('version')} {shared.version} · {t('createdBy')}</p>
+          <p class="muted">{t('createdBy')}</p>
         </div>
+        <Updates state={shared} />
         <div class="card links">
           {#each LINKS as { link, text, icon: Icon } (link)}
             <button class="line" onclick={() => void actions.open(link)}><Icon size={16} /><span>{t(text)}</span><ArrowUpRight size={15} /></button>
