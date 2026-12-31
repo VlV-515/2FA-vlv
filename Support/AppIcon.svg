@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- A hardware token: its screen shows a code, its bar the time left. macOS icon grid: an 824 px tile inside 1024 px. -->
   <defs>
     <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#232b3b"/>
@@ -8,7 +9,7 @@
       <stop offset="0" stop-color="#5a6680"/>
       <stop offset="1" stop-color="#1a2130"/>
     </linearGradient>
-    <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="0" y1="279" x2="0" y2="671">
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#ffd37a"/>
       <stop offset="1" stop-color="#e0a234"/>
     </linearGradient>
@@ -25,15 +26,18 @@
       <stop offset="1" stop-color="#55a3f0"/>
     </linearGradient>
   </defs>
-  <!-- macOS icon grid: an 824 px tile inside 1024 px -->
   <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#edge)"/>
   <rect x="105" y="105" width="814" height="814" rx="181" fill="url(#base)"/>
-  <!-- the teeth of the key are the digits of the code -->
-  <rect x="566" y="475" width="76" height="274" rx="38" fill="url(#blue)"/>
-  <rect x="664" y="475" width="76" height="208" rx="38" fill="url(#green)"/>
-  <rect x="762" y="475" width="76" height="274" rx="38" fill="url(#red)"/>
-  <!-- its head is the countdown: a quarter of the time is gone -->
-  <circle cx="366" cy="475" r="154" fill="none" stroke="#414d66" stroke-width="84"/>
-  <path d="M366 321A154 154 0 1 1 212 475" fill="none" stroke="url(#gold)" stroke-width="84" stroke-linecap="round"/>
-  <rect x="500" y="437" width="338" height="76" rx="38" fill="url(#gold)"/>
+  <circle cx="512" cy="232" r="54" fill="none" stroke="url(#gold)" stroke-width="38"/>
+  <rect x="188" y="298" width="648" height="560" rx="140" fill="#8f6616"/>
+  <rect x="188" y="270" width="648" height="560" rx="140" fill="url(#gold)"/>
+  <rect x="236" y="332" width="552" height="322" rx="70" fill="#171102"/>
+  <rect x="268" y="364" width="156" height="258" rx="42" fill="url(#blue)"/>
+  <path transform="translate(307.56 431.0) scale(1.24)" d="M44 100V0L2 70H62" fill="none" stroke="#2b1f06" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="434" y="364" width="156" height="258" rx="42" fill="url(#green)"/>
+  <path transform="translate(473.56 431.0) scale(1.24)" d="M30 0C-2 0 -2 46 30 46C62 46 62 0 30 0ZM30 46C-8 46 -8 100 30 100C68 100 68 46 30 46Z" fill="none" stroke="#2b1f06" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="600" y="364" width="156" height="258" rx="42" fill="url(#red)"/>
+  <path transform="translate(639.56 431.0) scale(1.24)" d="M4 26C4 -9 58 -9 58 27C58 50 28 70 4 100H60" fill="none" stroke="#2b1f06" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="290" y="716" width="444" height="52" rx="26" fill="#2b1f06" opacity=".28"/>
+  <rect x="290" y="716" width="296" height="52" rx="26" fill="#2b1f06"/>
 </svg>

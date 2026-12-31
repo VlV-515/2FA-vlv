@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="Support/AppIcon.png" width="148" alt="2FA-vlv icon: an amber key. Its head is a countdown ring and its teeth are the digits of a code">
+<img src="Support/AppIcon.png" width="148" alt="2FA-vlv icon: an amber hardware token. Its screen shows the digits of a code and its bar the time left">
 
 # 2FA-vlv
 

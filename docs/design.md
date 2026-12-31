@@ -15,6 +15,6 @@
 
 ## Icon
 
-A key: its head is the countdown, with a quarter of the time gone, and its teeth are the digits of the code. The tile, the amber and the three colors are those of the other vlv apps. The menu bar icon is the same key in one color.
+A hardware token: its screen shows the digits of a code on three tiles, and the bar under it is the time left. The tile, the amber and the three colors are those of the other vlv apps. At 16 and 32 px the digits are left out. The menu bar icon is the same token in one color.
 
-Sources: `Support/AppIcon.svg` and `Support/TrayIcon.svg`. `scripts/generate-app-icon.py` renders the rest.
+Sources: `Support/AppIcon.svg`, `Support/AppIconSmall.svg` (16 and 32 px) and `Support/TrayIcon.svg`. `scripts/generate-app-icon.py` renders the rest.

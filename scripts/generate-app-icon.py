@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SUPPORT = ROOT / "Support"
 APP_SVG = SUPPORT / "AppIcon.svg"
+SMALL_SVG = SUPPORT / "AppIconSmall.svg"
 APP_PNG = SUPPORT / "AppIcon.png"
 APP_ICNS = SUPPORT / "AppIcon.icns"
 TRAY_SVG = SUPPORT / "TrayIcon.svg"
@@ -26,12 +27,15 @@ def main() -> None:
     with tempfile.TemporaryDirectory() as folder:
         iconset = Path(folder) / "AppIcon.iconset"
         iconset.mkdir()
+        small_png = Path(folder) / "small.png"
+        run("sips", "-s", "format", "png", SMALL_SVG, "--out", small_png)
         for points in (16, 32, 128, 256, 512):
             for scale in (1, 2):
                 pixels = points * scale
                 suffix = "@2x" if scale == 2 else ""
                 output = iconset / f"icon_{points}x{points}{suffix}.png"
-                run("sips", "-z", pixels, pixels, APP_PNG, "--out", output)
+                source = small_png if pixels <= 32 else APP_PNG
+                run("sips", "-z", pixels, pixels, source, "--out", output)
         run("iconutil", "-c", "icns", iconset, "-o", APP_ICNS)
 
     for path in (APP_PNG, APP_ICNS, TRAY_PNG):
