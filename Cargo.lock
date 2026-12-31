@@ -4038,7 +4038,7 @@ checksum = "e421abadd41a4225275504ea4d6566923418b7f05506fbc9c0fe86ba7396114b"
 
 [[package]]
 name = "twofa-app"
-version = "2.1.0"
+version = "2.1.1"
 dependencies = [
  "block2",
  "objc2",
@@ -4061,7 +4061,7 @@ dependencies = [
 
 [[package]]
 name = "twofa-core"
-version = "2.1.0"
+version = "2.1.1"
 dependencies = [
  "hmac",
  "proptest",

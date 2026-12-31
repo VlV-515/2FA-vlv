@@ -13,7 +13,7 @@
 
 ## Instalar
 
-1. Descarga el ZIP de la [versión 2.1.0](https://github.com/VlV-515/2FA-vlv/releases/tag/v2.1.0).
+1. Descarga el ZIP de la [versión 2.1.1](https://github.com/VlV-515/2FA-vlv/releases/tag/v2.1.1).
 2. Descomprímelo y mueve `2FA-vlv.app` a `/Applications`.
 3. La primera vez, haz clic con Control sobre la app y elige **Abrir** si Gatekeeper pregunta.
 

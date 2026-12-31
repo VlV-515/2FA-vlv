@@ -10,6 +10,14 @@ ARCH="$(uname -m)"
 ARCHIVE_NAME="$ARCHIVE_NAME_PREFIX-$VERSION-macos-$ARCH-unsigned.zip"
 ARCHIVE_PATH="$DIST_DIR/$ARCHIVE_NAME"
 
+# A wrong address is built into the app, and that copy can never update itself.
+REPOSITORY="$(git -C "$ROOT_DIR" remote get-url origin | sed -E 's#^git@github.com:#https://github.com/#; s#\.git$##')"
+ENDPOINT="$(node -p "require('$ROOT_DIR/src-tauri/tauri.conf.json').plugins.updater.endpoints[0]")"
+if [[ "$ENDPOINT" != "$REPOSITORY/releases/latest/download/latest.json" ]]; then
+  echo "The update address in tauri.conf.json does not match the repository of origin." >&2
+  exit 1
+fi
+
 "$ROOT_DIR/scripts/package-app.sh"
 
 rm -f "$ARCHIVE_PATH" "$ARCHIVE_PATH.sha256"
